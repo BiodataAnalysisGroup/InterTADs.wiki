@@ -1,6 +1,6 @@
 ### Functional analysis
 
-InterTADs provides the option of performing gene enrichment analysis (GO MF Terms, GO BP Terms, KEGG Pathways) and motif enrichment analysis using the script ```03_functional_analysis.R```. The script analyzes the integrated tables produced by the scripts: ```02c_evenDiff.R``` and  ```02d_TADiff.R```. It accepts as input the filepath of the folder and performs the analysis for each individual file inside the folder recursively.
+InterTADs provides the option of performing gene enrichment analysis (GO MF Terms, GO BP Terms, KEGG Pathways) and motif enrichment analysis using the script ```03_functional_analysis.R```. The script analyzes the integrated tables produced by the scripts: ```02c_evenDiff.R``` and  ```02d_TADiff.R```. It accepts as input the filepath of a folder and performs the analysis for each individual file inside the folder recursively.
 
 The extra packages that must be installed in your local machine are:
 
