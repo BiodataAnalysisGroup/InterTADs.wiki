@@ -1,6 +1,8 @@
-### Functional analysis
+## Functional analysis
 
 InterTADs provides the option of performing gene enrichment analysis (GO MF Terms, GO BP Terms, KEGG Pathways) and motif enrichment analysis using the script ```03_functional_analysis.R```. The script analyzes the integrated tables produced by the scripts: ```02c_evenDiff.R``` and  ```02d_TADiff.R```. It accepts as input the filepath of a folder and performs the analysis for each individual file inside the folder recursively.
+
+### Prerequisites
 
 The extra packages that must be installed in your local machine are:
 
@@ -22,12 +24,15 @@ And from Bioconductor:
 BiocManager::install(c("KEGGREST","PWMEnrich","PWMEnrich.Hsapiens.background"))
 ```
 
+### Running the step
+
 In order to run this final step use the following command:
 
 ```
 source("03_functional_analysis.R")
 ```
 
+### Input files
 Each input file must contain the following columns:
 - tad_name: TAD that the event corresponds to
 - chromosome_name: chromosome that the event corresponds to
@@ -48,6 +53,7 @@ An example of the necessary input data is provided:
 | TAD107 | 1 | cg01118679 | 87018134 | 87018135 | CLCA4 | 
 | TAD107 | 1 | cg01712258 | 86819370 | 86819371 | ODF2L |
 
+### Output files
 The output graphs and csv files are stored in different output folders for each file.Each folder consists of three subfolders:
 - GO EA Outputs (includes the folders GO enrich all and GO enrich per TAD, and each one of them includes the subfolders GO MF and GO BP)
 - Motif EA Outputs
@@ -70,6 +76,8 @@ And the second one is grouped per TAD:
 | TAD2130 | Salivary secretion\\|Taste transduction | 0.000123989884158722\\|5.71267530160134e-23 | 0.000185984826238082\\|3.4276051809608e-22 |
 | TAD2726 | ABC transporters | 6.32E-09 | 1.89E-08 |
 | TAD2727 | ABC transporters | 9.72E-05 | 0.000185985 |
+
+### Input parameters
 
 The main script has the following inputs: 
 1. ```tech```: Human Genome Reference used (accepted values are ```hg19``` and ```hg38```)
